@@ -1,0 +1,174 @@
+/* Токены ББ 2.0 — «Шаблон презентации».
+   Все значения сняты с макета 1920×1080, поэтому заданы абсолютными px:
+   слайд всегда рендерится в родном размере и масштабируется целиком (base.css).
+
+   Источник: ББ 2.0, файл RwyEpI1JSqvMTmO80ZtlXv, страница «Шаблон презентации».
+   Новые дизайн-переменные в Figma не создаются — здесь только значения из макета. */
+
+:root {
+  /* — Марка и акценты — */
+  --bb-accent: #483aff;          /* основной акцент, «фирменный синий» */
+  --bb-mint: #42e3b4;            /* мятный акцент: титульные слайды и контакты */
+  --bb-white: #fff;
+  --bb-black: #000;
+
+  /* — Фоны тем — */
+  --bb-bg-light: #eee;
+  --bb-bg-white: #fff;
+  --bb-bg-dark: linear-gradient(180deg, #222224 0%, #101010 76.923%);
+
+  /* Фоны титульной группы. Билд подменяет эти пути на data:URI, чтобы дека
+     оставалась одним файлом; в репозитории они живут как обычные PNG/JPG. */
+  --bb-cover-bg: url("../assets/bg-blue-a.jpg");   /* свечение снизу — титул, финал «лапка» */
+  --bb-section-bg: url("../assets/bg-blue-b.jpg"); /* то же свечение — разделы, контакты, тёмно-синие */
+  --bb-bg-blue: var(--bb-section-bg);
+
+  /* — Поверхности — */
+  --bb-card-bg: #191919;         /* карточка тёмная во всех темах, это правило брендбука */
+  --bb-card-border-dark: #383838;
+  --bb-card-border-light: #f4f4f4;
+  --bb-placeholder: #d9d9d9;     /* плейсхолдеры картинок и графиков */
+
+  /* — Палитра сервисов: графики и тайтлы (секция «Палитра цветов сервисов») — */
+  --bb-service-okko: #483aff;
+  --bb-service-kion: #ff0000;
+  --bb-service-premier: #18e7cf;
+  --bb-service-amediateka: #888;
+  --bb-service-start: #1e1e1e;
+  --bb-service-sber: #21a038;    /* только для Сбера */
+  --bb-service-neutral: #ddd;
+
+  /* — Холст — */
+  --bb-canvas-w: 1920px;
+  --bb-canvas-h: 1080px;
+
+  /* — Колонтитул — */
+  --bb-frame: 45px;              /* наружный отступ слайда */
+  --bb-lapka-w: 44px;
+  --bb-lapka-h: 57px;
+  --bb-lapka-x: 45px;
+  --bb-lapka-y: 40px;
+  --bb-rule-x: 111px;            /* вертикальный разделитель после лапки */
+  --bb-chrome-left: 134px;       /* подпись «Тема презентации» */
+  --bb-chrome-baseline: 67px;    /* оптическая ось верхней строки колонтитула */
+  --bb-footer-y: 1029px;         /* горизонтальная линия низа */
+  --bb-footer-w: 1763px;
+  --bb-number-baseline: 1024px;
+
+  /* — Контентная область — */
+  --bb-content-left: 111px;
+  --bb-content-right: 1808px;
+  --bb-content-width: 1697px;    /* 111 → 1808 */
+  --bb-content-top: 140px;
+  --bb-content-bottom: 1030px;
+  --bb-text-width: 1512px;       /* ширина набора при заголовке во всю область */
+
+  /* — Сетка: 12 колонок по 124 с шагом 144 (gutter 20), начало на 111 — */
+  --bb-col: 124px;
+  --bb-col-step: 144px;
+  --bb-gutter: 20px;
+
+  /* — Типографика —
+     Unbounded — дисплейные заголовки, Montserrat — текст. Обе с кириллицей. */
+  --bb-font-display: "Unbounded", "Arial Black", sans-serif;
+  --bb-font-text: "Montserrat", "Arial", sans-serif;
+
+  /* Титул и раздел идут с отслеживанием 4px, остальные заголовки — без него. */
+  --bb-tracking-display: 4px;
+
+  --bb-size-cover: 100px;        /* Титул, Unbounded Bold */
+  --bb-size-cover-sub: 60px;     /* Титул (Подзаголовок) */
+  --bb-size-section: 86px;       /* Раздел, Unbounded Bold */
+  --bb-size-section-num: 800px;  /* номер раздела на просвет */
+  --bb-size-manifest: 80px;      /* Манифест */
+  --bb-size-greeting-role: 60px;
+  --bb-size-greeting-name: 50px;
+  --bb-size-final: 44px;         /* призыв на контактах, имя в контактах */
+  --bb-size-head: 40px;          /* заголовок контентного слайда */
+  --bb-size-head-chart: 32px;    /* заголовок на слайдах с графиками */
+  --bb-size-card-title: 36px;
+  --bb-size-card-num: 64px;
+  --bb-size-body: 30px;
+  --bb-size-caption: 24px;       /* подписи под таблицами и графиками */
+  --bb-size-callout: 22px;       /* выноски на графиках */
+  --bb-size-contact-sub: 32px;   /* ник и должность в контактах, роль в аватаре */
+  --bb-size-chrome: 18px;        /* тема / год / номер слайда */
+
+  --bb-lh-head: 1.4;             /* Unbounded в заголовках читается по 1.4 */
+  --bb-lh-body: 1.34;            /* в макете это «normal» для Montserrat 30px */
+
+  /* — Компоненты — */
+  --bb-card-w: 530px;
+  --bb-card-h: 320px;
+  --bb-card-radius: 32px;
+  --bb-card-padding: 40px;
+  --bb-card-gap: 48px;
+  --bb-card-border: 3px;
+  --bb-card-shadow: 0 0 30px rgb(0 0 0 / 20%);
+  --bb-card-gap-x: 52px;         /* 3 карточки по 530 в области 111 → 1808 */
+  --bb-card-gap-y: 30px;
+
+  --bb-avatar-ring: #2a247e;
+  --bb-avatar-line: #4640b7;
+  --bb-avatar-shadow: 0 0 20px rgb(0 0 0 / 20%);
+}
+
+/* — Цветовые роли тем.
+
+   Порядок чтения: слайд получает data-theme, а всё остальное берётся из ролей,
+   поэтому новая тема — это один блок ниже, а не правки по вёрстке. — */
+.slide,
+[data-theme] {
+  --ink: currentColor;
+  --ink-muted: currentColor;
+  --rule: currentColor;
+  --chrome-theme-label: var(--bb-accent);
+  --card-border: var(--bb-card-border-light);
+  --bg: none;
+  --chrome-image: var(--bb-black);
+  --surface: rgb(217 217 217 / 45%);   /* планшет под данные: #D9D9D9 по светлому фону */
+}
+
+.slide[data-theme="light"] {
+  --ink: var(--bb-black);
+  --ink-muted: rgb(0 0 0 / 70%);
+  --rule: rgb(0 0 0 / 30%);
+  --chrome-theme-label: var(--bb-accent);
+  --card-border: var(--bb-card-border-light);
+  --bg: var(--bb-bg-light);
+  --chrome-image: var(--bb-black);
+}
+
+.slide[data-theme="white"] {
+  --ink: var(--bb-black);
+  --ink-muted: rgb(0 0 0 / 70%);
+  --rule: rgb(0 0 0 / 30%);
+  --chrome-theme-label: var(--bb-accent);
+  --card-border: var(--bb-card-border-light);
+  --bg: var(--bb-bg-white);
+  --chrome-image: var(--bb-black);
+}
+
+.slide[data-theme="dark"] {
+  --ink: var(--bb-white);
+  --ink-muted: rgb(255 255 255 / 70%);
+  --rule: rgb(255 255 255 / 30%);
+  --chrome-theme-label: var(--bb-accent);
+  --card-border: var(--bb-card-border-dark);
+  --bg: var(--bb-bg-dark);
+  --chrome-image: var(--bb-white);
+  --surface: rgb(217 217 217 / 10%);
+}
+
+/* Тёмно-синяя тема: фоны титула/раздела/контактов — растровые, см. layouts.css.
+   Мятный переводит колонтитул в режим титульных слайдов брендбука. */
+.slide[data-theme="blue"] {
+  --ink: var(--bb-white);
+  --ink-muted: rgb(255 255 255 / 80%);
+  --rule: rgb(255 255 255 / 30%);
+  --chrome-theme-label: var(--bb-mint);
+  --card-border: var(--bb-card-border-dark);
+  --bg: var(--bb-bg-blue);
+  --chrome-image: var(--bb-white);
+  --surface: rgb(217 217 217 / 10%);
+}

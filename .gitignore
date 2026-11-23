@@ -11,6 +11,9 @@ dist/
 .DS_Store
 Thumbs.db
 
+# Контрольные кадры сверки презентаций — перевипроизводимы (shoot.py)
+docs/presentations/build/render/
+
 # Python
 __pycache__/
 *.pyc

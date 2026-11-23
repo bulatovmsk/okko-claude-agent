@@ -1,0 +1,268 @@
+/* Компоненты брендбука: карточка, аватар, планшеты под график/таблицу,
+   выноски, контакты. Размещением по слайду заведует layouts.css. */
+
+/* — Карточка —
+   В брендбуке карточка всегда тёмная (#191919), тема меняет только цвет рамки:
+   на тёмном фоне #383838, на светлом #f4f4f4. — */
+
+.bb-cards {
+  display: grid;
+  grid-template-columns: repeat(var(--cards, 3), var(--bb-card-w));
+  gap: var(--bb-card-gap-y) var(--bb-card-gap-x);
+}
+
+.bb-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--bb-card-gap);
+  width: var(--bb-card-w);
+  min-height: var(--bb-card-h);
+  padding: var(--bb-card-padding);
+  background: var(--bb-card-bg);
+  border: var(--bb-card-border) solid var(--card-border);
+  border-radius: var(--bb-card-radius);
+  box-shadow: var(--bb-card-shadow);
+  color: var(--bb-white);
+}
+
+.bb-card__title {
+  margin: 0;
+  font-family: var(--bb-font-display);
+  font-size: var(--bb-size-card-title);
+  font-weight: 600;
+  line-height: var(--bb-lh-head);
+}
+
+.bb-card__body {
+  margin: 0;
+  font-family: var(--bb-font-text);
+  font-size: var(--bb-size-body);
+  font-weight: 500;
+  line-height: var(--bb-lh-body);
+  color: rgb(255 255 255 / 70%);
+}
+
+/* Номер — декоративный угол карточки: в макете его блок стоит в (27, 287),
+   то есть 33px от низа. Абсолютом, чтобы не выталкивать текст за 320px. */
+.bb-card__num {
+  position: absolute;
+  left: 27px;
+  bottom: 33px;
+  margin: 0;
+  font-family: var(--bb-font-text);
+  font-size: var(--bb-size-card-num);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--bb-accent);
+}
+
+/* — Планшет под данные (таблица, график) —
+   Брендбук задаёт только поверхность и подпись: сетку строк кит берёт из
+   типографической шкалы, в макете она показана плейсхолдером. — */
+
+/* Прозрачность планшета — роль темы: на светлом #D9D9D9 по #EEEEEE читается
+   как 45 %, на тёмном и синем — 10 %. Роль именно цветовая, а не opacity:
+   opacity гасила бы и таблицу, отрисованную поверх планшета. */
+.bb-surface {
+  background: var(--surface);
+  border-radius: var(--surface-radius, 0);
+}
+
+/* — Таблица —
+   Отрисована поверх планшета, поэтому собственный фон не нужен. Растягивается
+   на всё поле макета (707px): пустая нижняя половина выглядела бы недобрано. — */
+
+.bb-table {
+  width: 100%;
+  height: 100%;
+  border-collapse: collapse;
+  font-family: var(--bb-font-text);
+  font-size: var(--bb-size-caption);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.bb-table th,
+.bb-table td {
+  padding: 18px 24px;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+}
+
+.bb-table thead th {
+  font-family: var(--bb-font-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: var(--bb-lh-head);
+  text-transform: uppercase;
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.bb-table tbody tr:last-child th,
+.bb-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.bb-table--numeric td:not(:first-child),
+.bb-table--numeric th:not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* — Выноски на графиках (колорбар): подпись + линия на всю ширину блока.
+   Ширина блока 552/838 уже, чем плейсхолдер под ним, это разные слои макета. — */
+
+.bb-callouts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.bb-callouts::after {
+  content: "";
+  width: 100%;
+  border-top: 2px solid var(--rule);
+}
+
+.bb-callout {
+  width: 100%;
+  margin: 0;
+}
+
+/* — Круг аватара (Приветствие) — */
+
+.bb-avatar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  margin: 0;
+}
+
+.bb-avatar__ring {
+  padding: 10px;
+  border: 1px solid var(--bb-avatar-line);
+  border-radius: 3000px;
+  background: var(--bb-avatar-ring);
+  box-shadow: var(--bb-avatar-shadow);
+}
+
+/* В светлых темах подложка кольца не задана макетом — берём нейтральную. */
+.slide[data-theme="light"] .bb-avatar__ring,
+.slide[data-theme="white"] .bb-avatar__ring {
+  border-color: var(--bb-card-border-light);
+  background: var(--bb-card-bg);
+}
+
+.bb-avatar__photo {
+  width: var(--avatar-size, 450px);
+  height: var(--avatar-size, 450px);
+  border-radius: 2700px;
+  background: var(--bb-placeholder) center / cover no-repeat;
+}
+
+.bb-avatar__caption {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  text-align: center;
+  color: var(--ink);
+}
+
+.bb-avatar__name {
+  margin: 0;
+  font-family: var(--bb-font-display);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: normal;
+  text-transform: uppercase;
+}
+
+.bb-avatar__role {
+  margin: 0;
+  font-family: var(--bb-font-text);
+  font-size: var(--bb-size-contact-sub);
+  font-weight: 500;
+  line-height: normal;
+  opacity: 0.8;
+}
+
+/* — Контакты на предфинальном слайде — */
+
+.bb-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 553px;
+}
+
+.bb-contact__name {
+  margin: 0;
+  font-family: var(--bb-font-display);
+  font-size: var(--bb-size-final);
+  font-weight: 700;
+  line-height: normal;
+}
+
+.bb-contact__handle {
+  margin: 0;
+  font-family: var(--bb-font-text);
+  font-size: var(--bb-size-contact-sub);
+  font-weight: 500;
+  line-height: normal;
+  color: var(--bb-mint);
+}
+
+.bb-contact__role {
+  margin: 0;
+  font-family: var(--bb-font-text);
+  font-size: var(--bb-size-contact-sub);
+  font-weight: 500;
+  line-height: normal;
+  opacity: 0.8;
+}
+
+/* — Буллет-иконка: круг 100 с иконкой 64 внутри — */
+
+.bb-bullet {
+  display: grid;
+  place-items: center;
+  width: 100px;
+  height: 100px;
+  border-radius: 400px;
+  background: var(--bb-accent);
+  color: var(--bb-white);
+  flex: none;
+}
+
+.bb-bullet svg,
+.bb-bullet img {
+  width: 64px;
+  height: 64px;
+}
+
+/* — Пунктирный стек «заголовок → текст»: шаг между блоками 30px — */
+
+.bb-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.bb-stack > * {
+  margin: 0;
+}
+
+/* — Подложка под пользователем фото на весь слайд.
+   Затемнения нет: в макете брендбука кадр идёт как есть, яркость колонтитула
+   задаёт тема (light → чёрный, dark → белый). — */
+
+.bb-photo {
+  position: absolute;
+  inset: 0;
+  background: center / cover no-repeat;
+}

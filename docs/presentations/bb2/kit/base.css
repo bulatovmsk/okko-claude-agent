@@ -1,0 +1,344 @@
+/* Каркас деки: сцена, масштабируемый слайд, колонтитул, типографика.
+
+   Слайд всегда свёрстан в родных 1920×1080 и масштабируется целиком, поэтому
+   пропорции брендбука сохраняются на любом экране и при печати. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #0b0b0d;
+  font-family: var(--bb-font-text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* — Сцена — */
+
+.deck {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.deck__stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--bb-canvas-w);
+  height: var(--bb-canvas-h);
+  transform: translate(-50%, -50%) scale(var(--deck-scale, 1));
+  transform-origin: 50% 50%;
+}
+
+/* — Слайд — */
+
+.slide {
+  position: absolute;
+  inset: 0;
+  width: var(--bb-canvas-w);
+  height: var(--bb-canvas-h);
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  display: none;
+}
+
+.slide.is-active {
+  display: block;
+}
+
+/* Слой содержимого: координаты внутри него совпадают с координатами макета.
+   z-index здесь ставить нельзя: он превращает слой в изолированную группу, и
+   mix-blend-mode водяных знаков перестаёт смешиваться с фоном слайда. */
+.slide__body {
+  position: absolute;
+  inset: 0;
+}
+
+/* — Колонтитул («шапка» брендбука) —
+   Поднят над содержимым слоем: полноэкранное фото иначе закрашивает лапку
+   и подписи. Порядок задаёт z-index, а не обратный порядок в разметке. */
+
+.chrome {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.chrome__lapka {
+  position: absolute;
+  top: var(--bb-lapka-y);
+  left: var(--bb-lapka-x);
+  width: var(--bb-lapka-w);
+  height: var(--bb-lapka-h);
+  color: var(--chrome-image);
+}
+
+.chrome__rule {
+  position: absolute;
+  top: var(--bb-lapka-y);
+  left: var(--bb-rule-x);
+  width: 2px;
+  height: var(--bb-lapka-h);
+  background: var(--rule);
+}
+
+.chrome__topic,
+.chrome__year,
+.chrome__number {
+  position: absolute;
+  font-family: var(--bb-font-text);
+  font-size: var(--bb-size-chrome);
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+.chrome__topic {
+  left: var(--bb-chrome-left);
+  top: var(--bb-chrome-baseline);
+  color: var(--chrome-theme-label);
+}
+
+.chrome__year {
+  right: var(--bb-frame);
+  top: var(--bb-chrome-baseline);
+  color: var(--ink);
+}
+
+.chrome__number {
+  right: var(--bb-frame);
+  top: var(--bb-number-baseline);
+  color: var(--ink);
+}
+
+.chrome__line {
+  position: absolute;
+  top: var(--bb-footer-y);
+  left: var(--bb-frame);
+  width: var(--bb-footer-w);
+  height: 2px;
+  background: var(--rule);
+}
+
+/* Колонтитул может быть выключен: на титуле и финале его нет по макету. */
+.slide[data-chrome="none"] .chrome {
+  display: none;
+}
+
+/* — Типографические примитивы —
+   Имя класса описывает роль в брендбуке, а не конкретный слайд.
+   Маргины заголовков обнулены: блоки стоят по координатам макета, а абсолют
+   с `top` сдвигается ещё и на маргин, из-за чего заголовок вставал в поле. — */
+
+.slide h1,
+.slide h2,
+.slide h3,
+.slide p,
+.slide figure {
+  margin: 0;
+}
+
+.bb-cover {
+  font-family: var(--bb-font-display);
+  font-size: var(--bb-size-cover);
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: var(--bb-tracking-display);
+  text-transform: uppercase;
+}
+
+.bb-cover-sub {
+  font-family: var(--bb-font-display);
+  font-size: var(--bb-size-cover-sub);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--bb-mint);
+}
+
+.bb-section {
+  font-family: var(--bb-font-display);
+  font-size: var(--bb-size-section);
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: var(--bb-tracking-display);
+  text-transform: uppercase;
+}
+
+.bb-section-num {
+  font-family: var(--bb-font-text);
+  font-size: var(--bb-size-section-num);
+  font-weight: 700;
+  line-height: 400px;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+  white-space: nowrap;
+}
+
+.bb-manifest {
+  font-family: var(--bb-font-display);
+  font-size: var(--bb-size-manifest);
+  font-weight: 600;
+  line-height: var(--bb-lh-head);
+  text-transform: uppercase;
+}
+
+.bb-manifest-lead {
+  font-family: var(--bb-font-display);
+  font-size: var(--bb-size-body);
+  font-weight: 500;
+  line-height: normal;
+  color: var(--ink-muted);
+}
+
+.bb-head {
+  font-family: var(--bb-font-display);
+  font-size: var(--bb-size-head);
+  font-weight: 600;
+  line-height: var(--bb-lh-head);
+  text-transform: uppercase;
+}
+
+.bb-head--chart {
+  font-size: var(--bb-size-head-chart);
+}
+
+.bb-body {
+  font-family: var(--bb-font-text);
+  font-size: var(--bb-size-body);
+  font-weight: 500;
+  line-height: var(--bb-lh-body);
+  color: var(--ink-muted);
+}
+
+.bb-lead {
+  font-family: var(--bb-font-text);
+  font-size: var(--bb-size-body);
+  font-weight: 600;
+  line-height: var(--bb-lh-body);
+  color: var(--bb-accent);
+}
+
+.bb-caption {
+  font-family: var(--bb-font-text);
+  font-size: var(--bb-size-caption);
+  font-weight: 500;
+  line-height: normal;
+  color: var(--ink-muted);
+}
+
+.bb-callout {
+  font-family: var(--bb-font-text);
+  font-size: var(--bb-size-callout);
+  font-weight: 600;
+  line-height: normal;
+  color: var(--bb-accent);
+}
+
+/* Акцентная строка внутри заголовка (манифест, выводы). */
+.bb-accent {
+  color: var(--bb-accent);
+}
+
+/* — Интерфейс деки: не часть брендбука, при печати скрывается — */
+
+.deck__hud {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 55%);
+  color: #fff;
+  font: 500 13px/1 var(--bb-font-text);
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 10;
+}
+
+.deck:hover .deck__hud,
+.deck__hud:focus-within,
+.deck__hud.is-pinned {
+  opacity: 1;
+}
+
+.deck__hud button {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 12px;
+  background: rgb(255 255 255 / 14%);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.deck__hud button:hover {
+  background: var(--bb-accent);
+}
+
+.deck__count {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+/* — Печать в PDF: один слайд на страницу, без масштабирования — */
+
+@page {
+  size: 1920px 1080px;
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: none;
+  }
+
+  .deck {
+    position: static;
+    overflow: visible;
+  }
+
+  .deck__stage {
+    position: static;
+    transform: none;
+    width: var(--bb-canvas-w);
+    height: auto;
+  }
+
+  .slide {
+    display: block;
+    /* В экране слайды абсолютные и лежат друг на друге — для печати их надо
+       вернуть в поток, иначе все 17 страниц схлопнутся в одну. */
+    position: relative;
+    inset: auto;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .slide:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .deck__hud {
+    display: none;
+  }
+}

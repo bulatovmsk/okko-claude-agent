@@ -1,0 +1,4 @@
+interface:
+  display_name: "Okko Deck Builder"
+  short_description: "Презентация Okko по брендбуку 2.0 в один HTML из текста"
+  default_prompt: "Используй $build-deck, чтобы собрать презентацию Okko по описанию ниже: сначала структуру по лэйаутам брендбука, затем один HTML-файл и контрольный лист слайдов."

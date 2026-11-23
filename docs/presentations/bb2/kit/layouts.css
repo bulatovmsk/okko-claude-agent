@@ -1,0 +1,484 @@
+/* Лэйауты слайдов ББ 2.0.
+
+   Каждый блок повторяет координаты конкретного слайда брендбука — они помечены
+   ссылкой на узел, чтобы при правках можно было свериться с макетом.
+   Координаты заданы от левого/верхнего края слайда, как в Figma. */
+
+/* — Титул.  Узел 3118:30172 / 3118:30202 —
+   Колонтитул на титуле особый: только лапка, без разделителя и подписей. — */
+
+.slide[data-layout="title"] {
+  background: var(--bb-cover-bg) center / cover no-repeat;
+}
+
+/* Лапка на титуле белая, остальной колонтитул скрыт макетом. */
+.slide[data-chrome="cover"] .chrome__rule,
+.slide[data-chrome="cover"] .chrome__topic,
+.slide[data-chrome="cover"] .chrome__year,
+.slide[data-chrome="cover"] .chrome__line,
+.slide[data-chrome="cover"] .chrome__number {
+  display: none;
+}
+
+/* Водяная «лапка» на правой половине. Сам svg — 1029×1333, нижняя часть
+   кольца уходит за слайд и обрезается им, как в макете. */
+.cover__watermark {
+  position: absolute;
+  top: 40px;
+  left: 970px;
+  width: 1029px;
+  color: var(--bb-white);
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+}
+
+.cover__watermark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cover__rule {
+  position: absolute;
+  top: 121px;
+  left: 66px;
+  width: 2px;
+  height: 670px;
+  background: var(--bb-placeholder);
+  opacity: 0.3;
+}
+
+/* Год и знак Okko читаются снизу вверх вдоль левого края. */
+.cover__stamp {
+  position: absolute;
+  top: 818px;
+  left: 56px;
+  width: 22px;
+  height: 146px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cover__stamp > * {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  transform: rotate(-90deg);
+  white-space: nowrap;
+}
+
+.cover__mark {
+  display: block;
+  width: 62px;
+  height: 22px;
+  color: var(--bb-white);
+}
+
+/* Размеры задаём обоим осям: у svg собственные 714×264, height:100% от
+   авто-высоты разворачивает его в несколько раз. */
+.cover__mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cover__year {
+  font-family: var(--bb-font-text);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--bb-white);
+}
+
+.cover__title {
+  position: absolute;
+  left: var(--bb-content-left);
+  top: 987px;
+  transform: translateY(-100%);
+  width: 1660px;
+  margin: 0;
+}
+
+/* С подзаголовком заголовок поднимается, подзаголовок влезает внизу. */
+.slide[data-layout="title"][data-subtitle] .cover__title {
+  top: 842px;
+}
+
+.cover__subtitle {
+  position: absolute;
+  left: 112px;
+  top: 902px;
+  width: 1380px;
+  margin: 0;
+}
+
+/* — Раздел.  Узел 3118:30233 / 3118:30254 — */
+
+.slide[data-layout="section"] {
+  background: var(--bb-section-bg) center / cover no-repeat;
+}
+
+.section__title {
+  position: absolute;
+  left: var(--bb-content-left);
+  top: 200px;
+  width: var(--bb-content-width);
+  margin: 0;
+}
+
+/* Номер уходит за правый и нижний край слайда — так в макете: текстовый блок
+   854×400 стоит в (1031, 606), а глифы 800px выходят за него и обрезаются.
+   Проверено по профилю яркости эталона: верх цифр в обоих — y≈540. */
+.section__num {
+  position: absolute;
+  right: 35px;
+  top: 606px;
+  margin: 0;
+  text-align: right;
+}
+
+/* Подзаголовок в 464 — заголовок остаётся на своей ширине 1697, как в макете. */
+.section__subtitle {
+  position: absolute;
+  left: var(--bb-content-left);
+  top: 464px;
+  width: 1380px;
+  margin: 0;
+}
+
+/* — Контакты (предфинал).  Узел 3118:30276 — */
+
+.slide[data-layout="contacts"] {
+  background: var(--bb-section-bg) center / cover no-repeat;
+}
+
+.contacts__lead {
+  position: absolute;
+  left: var(--bb-content-left);
+  top: 210px;
+  width: 986px;
+  margin: 0;
+  font-family: var(--bb-font-display);
+  font-size: var(--bb-size-final);
+  font-weight: 700;
+  line-height: normal;
+}
+
+.contacts__question {
+  position: absolute;
+  left: var(--bb-content-left);
+  top: 521px;
+  width: 553px;
+  margin: 0;
+  font-family: var(--bb-font-text);
+  font-size: var(--bb-size-contact-sub);
+  font-weight: 500;
+  line-height: normal;
+  opacity: 0.8;
+}
+
+/* Колонки контактов стоят на сетке 111 / 687 / 1256: ширина 553, шаг 576. */
+.contacts__grid {
+  position: absolute;
+  left: var(--bb-content-left);
+  top: 630px;
+  width: var(--bb-content-width);
+  display: grid;
+  grid-template-columns: repeat(var(--contacts, 3), 553px);
+  gap: 40px 23px;
+}
+
+/* — Финал.  Узел 3118:30310 — логотип по центру, колонтитула нет. — */
+
+.final__logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 655px;
+  color: var(--bb-white);
+  filter: drop-shadow(0 0 30px rgb(0 0 0 / 30%));
+}
+
+.final__logo svg {
+  display: block;
+  width: 100%;
+}
+
+/* — Контент: заголовок слева.  Узел 3118:31333 — */
+
+.slide[data-layout="head-left"] .bb-stack {
+  position: absolute;
+  left: 112px;
+  top: var(--bb-content-top);
+  width: 1553px;
+}
+
+.slide[data-layout="head-left"] .bb-body {
+  width: var(--bb-text-width);
+}
+
+/* — Контент: заголовок по центру.  Узел 3118:32085 — */
+
+.slide[data-layout="head-center"] .bb-stack {
+  position: absolute;
+  left: 112px;
+  top: var(--bb-content-top);
+  width: var(--bb-content-width);
+  align-items: center;
+  text-align: center;
+}
+
+/* — Манифест.  Узел 3118:32017 — блок центрирован по вертикали. — */
+
+.manifest__block {
+  position: absolute;
+  top: calc(50% - 30px);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--bb-content-width);
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  align-items: center;
+  text-align: center;
+}
+
+.manifest__lead {
+  width: 1512px;
+  margin: 0;
+}
+
+.manifest__head {
+  margin: 0;
+}
+
+/* — Главное, выводы.  Узел 3118:32727 — заголовок посажен ниже центра. — */
+
+.conclusions__head {
+  position: absolute;
+  left: 112px;
+  top: 490px;
+  width: 1553px;
+  margin: 0;
+}
+
+.conclusions__body {
+  position: absolute;
+  left: 112px;
+  top: 700px;
+  width: var(--bb-text-width);
+  margin: 0;
+}
+
+/* — Карточки.  Узел 3118:31896 — */
+
+.slide[data-layout="cards"] .bb-head {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: var(--bb-content-top);
+  width: var(--bb-content-width);
+  text-align: center;
+}
+
+.cards__grid {
+  position: absolute;
+  left: 113px;
+  top: 280px;
+}
+
+/* — Таблица.  Узел 3118:31950: планшет + подпись внизу. — */
+
+.slide[data-layout="table"] .bb-head {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: var(--bb-content-top);
+  width: var(--bb-content-width);
+  text-align: center;
+}
+
+.table__surface {
+  position: absolute;
+  left: 113px;
+  top: 226px;
+  width: 1695px;
+  height: 707px;
+}
+
+.table__body {
+  position: absolute;
+  left: 113px;
+  top: 226px;
+  width: 1695px;
+  height: 707px;
+  padding: 8px 24px;
+  overflow: hidden;
+}
+
+.table__caption {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 967px;
+  width: var(--bb-content-width);
+  margin: 0;
+  text-align: center;
+}
+
+/* — График (две колонки) и График 1-1.  Узлы 3118:34440 / 3118:34526 — */
+
+.chart__head {
+  position: absolute;
+  left: 112px;
+  top: var(--bb-content-top);
+  width: 1553px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.chart__head .bb-body {
+  font-size: var(--bb-size-callout);
+}
+
+/* Плейсхолдеры 694 и 981; блоки подписей уже — 552 и 838, это разные слои макета. */
+.chart__callouts--1 {
+  left: 112px;
+  width: 552px;
+}
+
+.chart__callouts--2 {
+  left: 827px;
+  width: 838px;
+}
+
+.chart__surface--1 {
+  left: 113px;
+  width: 694px;
+}
+
+.chart__surface--2 {
+  left: 827px;
+  width: 981px;
+}
+
+.chart__callouts {
+  position: absolute;
+  top: 383px;
+}
+
+.chart__surface {
+  position: absolute;
+  top: 459px;
+  height: 490px;
+}
+
+/* Вариант 1-1: текст узкой колонкой слева, график занимает правую половину. */
+.slide[data-layout="chart-1-1"] .chart__head {
+  width: 695px;
+}
+
+/* — Приветствие (1): круг слева, текст справа.  Узел 3118:31982 — */
+
+.greeting__avatar {
+  position: absolute;
+  left: 160px;
+  top: 260px;
+  --avatar-size: 500px;
+}
+
+.greeting__text {
+  position: absolute;
+  left: 778px;
+  top: 376px;
+  width: 981px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.greeting__name {
+  margin: 0;
+  font-family: var(--bb-font-display);
+  font-size: var(--bb-size-greeting-name);
+  font-weight: 600;
+  line-height: var(--bb-lh-head);
+}
+
+.greeting__role {
+  margin: 0;
+  font-family: var(--bb-font-display);
+  font-size: var(--bb-size-greeting-role);
+  font-weight: 600;
+  line-height: var(--bb-lh-head);
+  text-transform: uppercase;
+  color: var(--bb-accent);
+}
+
+/* — Приветствие (2): текст слева, аватар справа.  Узел 3118:32049 — */
+
+.slide[data-layout="greeting-photo"] .greeting2__text {
+  position: absolute;
+  left: 112px;
+  top: 180px;
+  width: 858px;
+  margin: 0;
+  font-family: var(--bb-font-text);
+  font-size: var(--bb-size-body);
+  font-weight: 500;
+  line-height: var(--bb-lh-body);
+  opacity: 0.9;
+  color: var(--ink);
+}
+
+.slide[data-layout="greeting-photo"] .greeting2__avatar {
+  position: absolute;
+  left: 1120px;
+  top: 244px;
+  width: 553px;
+  --avatar-size: 450px;
+}
+
+/* — Пустой.  Узел 3118:30320 — только колонтитул, под вставку картинки. — */
+
+/* — Фото на весь слайд.  Узел 3118:35035 —
+   Кадр лежит под колонтитулом, своих слоёв у макета нет: ни подложки, ни
+   затемняющей полосы. Колонтитул наследует тему (на светлой теме лапка и подписи
+   чёрные — кадр «Волшебного участка» светлый, на тёмной белые), поэтому от темы
+   уводим только подпись: на кадре она цвета черни, а не акцента. — */
+
+/* — Фото на весь слайд.  Узел 3118:35035 —
+   Кадр лежит под колонтитулом, своих слоёв у макета нет: ни подложки, ни
+   затемняющей полосы. Колонтитул наследует тему (на светлой теме лапка и подписи
+   чёрные — кадр «Волшебного участка» светлый, на тёмной белые), поэтому от темы
+   уводим только подпись: на кадре она цвета черни, а не акцента. — */
+
+.slide[data-layout="photo"] {
+  --chrome-theme-label: var(--ink);
+}
+
+/* Заголовка в слое брендбука нет: титул входит в кадр. Если автор всё же задал —
+   ставим в левый нижний угол, там кадр обычно свободен. */
+.photo__head {
+  position: absolute;
+  left: var(--bb-content-left);
+  bottom: 84px;
+  width: 1553px;
+}
+
+.bb-photo--empty {
+  background: var(--bb-placeholder);
+}
+
+/* Водяной знак Okko поверх кадра, как в макете «лого верт». */
+.photo__watermark {
+  position: absolute;
+  top: 70px;
+  left: 75px;
+  width: 1071px;
+  color: var(--bb-white);
+  opacity: 0.12;
+}
