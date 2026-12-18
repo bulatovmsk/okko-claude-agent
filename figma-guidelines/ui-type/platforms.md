@@ -54,13 +54,13 @@ Large Phone сохраняет W=289 и обложку 16:9, H=162,5625. Highlig
 
 ## Web: опорные breakpoint
 
-| breakpoint | Device | L | R | G | Screen padding токен | rail/gap-horizontal/ |
+| breakpoint | Rail Heading Device | L | R | G | Screen padding токен | rail/gap-horizontal/ |
 |---|---|---:|---:|---:|---|---|
 | 320 | Phone | 12 | 36 | 6 | screen-padding/web/mobile | phone |
 | 375 | Phone | 12 | 36 | 6 | screen-padding/web/mobile | phone |
 | 768 | Tablet | 32 | 56 | 8 | screen-padding/web/tablet | tablet |
 | 1024 | Tablet | 32 | 56 | 8 | screen-padding/web/tablet | tablet |
-| 1440 | Desktop | 56 | 56 | 8 | screen-padding/web/desktop-m | tablet |
+| 1440 | Tablet | 56 | 56 | 8 | screen-padding/web/desktop-m | tablet |
 | 1920 | Desktop | 72 | 72 | 10 | screen-padding/web/desktop-l | desktop |
 
 Стандартная модель:

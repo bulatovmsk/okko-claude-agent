@@ -11,7 +11,7 @@
 - rail/gap-horizontal/tablet: 8;
 - rail/gap-horizontal/desktop: 10.
 
-На Web 1440 используется tablet=8 при Device=Desktop. Значение в формуле и фактический gap должны соответствовать одному токену.
+На Web 1440 используется tablet=8. Значение в формуле и фактический gap должны соответствовать одному токену.
 
 В Android межколонник guides также привязан к rail/gap-horizontal/phone=6 и tablet=8; отдельные spacing/150 и spacing/200 здесь не используются.
 

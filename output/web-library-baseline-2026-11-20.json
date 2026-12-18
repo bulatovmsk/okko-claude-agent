@@ -1,0 +1,93 @@
+{
+  "library": "Lib-Web",
+  "fileKey_master": "e72TWMOh7ibwauqgKwLnC9",
+  "fileKey_branch": "xcihvtffzG6td4aMUgfOEK",
+  "captured": "2026-11-20",
+  "note": "Снимок страниц: id, текущее имя, объём, предлагаемая группа и имя по эталону Android (design-figma-library-optimizer). Ветка на момент снятия идентична мастеру. Никаких записей в Figma не производилось.",
+  "pages": [
+    {"id": "20046:299448", "name": "↓ ↓ ↓ Platform guidelines ↓ ↓ ↓ ", "kind": "separator-page", "action": "delete-separator-page"},
+    {"id": "21670:322560", "name": "Breakpoints & resolutions", "group": "Platform guidelines", "proposed": "Breakpoints & Resolutions", "sort": -1},
+    {"id": "7923:48602", "name": "Grid & Safezones", "group": "Platform guidelines", "proposed": "Grid & Safezones", "sort": -2},
+    {"id": "43326:17142", "name": "--", "kind": "separator-page", "action": "delete-separator-page"},
+
+    {"id": "20046:299449", "name": "↓ ↓ ↓ Components ↓ ↓ ↓", "kind": "separator-page", "action": "delete-separator-page"},
+    {"id": "26086:343528", "name": "Button", "top": 5, "sets": 11, "group": "── Controls ────", "proposed": "01 · Buttons", "pg": "станд. components сет, 917 у Button"},
+    {"id": "27582:112299", "name": "Filters", "top": 3, "sets": 5, "group": "── Controls ────", "proposed": "02 · Filters"},
+    {"id": "19790:299203", "name": "Checkbox, Radio button, Swtich", "top": 30, "sets": 3, "group": "── Controls ────", "proposed": "03 · Checkbox, Radio, Switch", "fix": "опечатка Swtich"},
+    {"id": "32590:4371", "name": "TabNavigation", "top": 4, "sets": 2, "group": "── Controls ────", "proposed": "04 · Tab Navigation"},
+    {"id": "21974:328116", "name": "TabGroup", "top": 9, "sets": 13, "group": "── Controls ────", "proposed": "05 · Tab Group"},
+    {"id": "20716:305706", "name": "Accordion", "top": 5, "sets": 5, "group": "── Controls ────", "proposed": "06 · Accordion", "pg": "опечатка Placehoder внутри запчастей"},
+    {"id": "32508:14", "name": "Link", "top": 2, "sets": 1, "group": "── Controls ────", "proposed": "07 · Link", "pg": "lifecycle 🟡 без пробела у 🟡Link"},
+
+    {"id": "47048:8920", "name": "Tabbar", "top": 11, "sets": 8, "group": "── Navigation ────", "proposed": "08 · Tabbar"},
+    {"id": "503:0", "name": "Menu", "top": 45, "sets": 50, "group": "── Navigation ────", "proposed": "09 · Menu", "pg": "много helper-запчастей . / _"},
+
+    {"id": "19198:297441", "name": "Input", "top": 59, "sets": 6, "group": "── Text Fields ────", "proposed": "10 · Input"},
+
+    {"id": "28937:684", "name": "Sheet", "top": 8, "sets": 6, "group": "── Overlays ────", "proposed": "11 · Sheet", "pg": "🛠Parts naming"},
+    {"id": "18808:300281", "name": "Toast", "top": 27, "sets": 1, "group": "── Overlays ────", "proposed": "12 · Toast"},
+    {"id": "32992:394421", "name": "Tooltip", "top": 1, "sets": 1, "group": "── Overlays ────", "proposed": "13 · Tooltip"},
+    {"id": "46890:23217", "name": "Onboarding Bubble", "top": 1, "sets": 1, "group": "── Overlays ────", "proposed": "14 · Onboarding Bubble"},
+
+    {"id": "20853:305387", "name": "List", "top": 48, "sets": 4, "group": "── Content ────", "proposed": "15 · List"},
+    {"id": "16623:178658", "name": "Label", "top": 7, "sets": 7, "group": "── Content ────", "proposed": "16 · Label", "pg": "внутри секция 🔴 Deprecated с _🔴 Spasibo Badge"},
+    {"id": "30060:522", "name": "Empty/Error View", "top": 2, "sets": 2, "group": "── Content ────", "proposed": "17 · Empty/Error View"},
+    {"id": "40938:9550", "name": "PageIndicator", "top": 11, "sets": 2, "group": "── Content ────", "proposed": "18 · Page Indicator"},
+    {"id": "43918:168881", "name": "SkeletonView", "top": 6, "sets": 1, "group": "── Content ────", "proposed": "19 · Skeleton", "alias": "SkeletonView (node к этой странице — URL из задачи 43918:168881)"},
+    {"id": "27605:105244", "name": "Footer", "top": 12, "sets": 9, "group": "── Content ────", "proposed": "20 · Footer"},
+
+    {"id": "17591:300408", "name": "Featured", "top": 7, "sets": 12, "group": "── UI Type ────", "proposed": "21 · Featured"},
+    {"id": "16685:178431", "name": "UI Type -> Rail", "top": 62, "sets": 90, "group": "── UI Type ────", "proposed": "22 · Rail", "pg": "много helpers: itemRail x6 брейкпойнтов, coverTitle, .progressBar; dubl-set Rail / Highligts vs Highlights Movie"},
+    {"id": "17529:266815", "name": "UI Type -> Grid", "top": 12, "sets": 15, "group": "── UI Type ────", "proposed": "23 · Grid"},
+    {"id": "41900:80510", "name": "UI Type -> TOP", "top": 9, "sets": 9, "group": "── UI Type ────", "proposed": "24 · TOP"},
+    {"id": "36332:517", "name": "Календарь", "top": 1, "sets": 4, "group": "── UI Type ────", "proposed": "25 · Calendar", "alt": "или оставить «Календарь»"},
+    {"id": "46934:128425", "name": "Рейл с отзывами", "top": 4, "sets": 4, "group": "── UI Type ────", "proposed": "26 · Review Rail", "alt": "или оставить «Рейл с отзывами»"},
+
+    {"id": "43326:72722", "name": "↓ ↓ ↓ Product Components ↓ ↓ ↓ ", "kind": "separator-page", "action": "delete-separator-page"},
+    {"id": "29217:15", "name": "Gamification", "sets": 1, "group": "── Product Components ────", "proposed": "Gamification", "sort": "без нумерации"},
+    {"id": "9821:75494", "name": "Промоблоки", "sets": 11, "group": "── Product Components ────", "proposed": "Промоблоки", "pg": "WIP-баннеры внутри"},
+    {"id": "31653:15968", "name": "ЕЛК-в работе", "sets": 8, "group": "── Product Components ────", "proposed": "🟡 ЕЛК (в работе)"},
+    {"id": "24837:340094", "name": "Лояльность", "sets": 5, "group": "── Product Components ────", "proposed": "Лояльность", "pg": "внутри много _[Deprecated] standalone"},
+    {"id": "9821:75483", "name": "Текстовые блоки", "sets": 2, "group": "── Product Components ────", "proposed": "Текстовые блоки"},
+    {"id": "6037:35991", "name": "Кнопки (адаптивные) ", "sets": 2, "group": "── Product Components ────", "proposed": "Кнопки (адаптивные)", "fix": "висящий пробел"},
+    {"id": "9821:75487", "name": "Контент ", "top": 40, "sets": 127, "group": "── Product Components ────", "proposed": "Контент", "fix": "висящий пробел", "pg": "251 pub-нода, (⚠️Old), «Не используем»"},
+    {"id": "9821:75488", "name": "Оплата", "sets": 33, "group": "── Product Components ────", "proposed": "Оплата"},
+    {"id": "9821:75489", "name": "Ценники", "sets": 2, "group": "── Product Components ────", "proposed": "Ценники", "pg": "double-space 🟡  Prices"},
+    {"id": "9821:75490", "name": "Подписки", "sets": 8, "group": "── Product Components ────", "proposed": "Подписки (карточки)", "alt": "оставить «Подписки», дубль 14176 переименовать", "dub": "дубль 14176:164159"},
+    {"id": "14176:164159", "name": "Подписки", "sets": 15, "group": "── Product Components ────", "proposed": "Подписки (таблицы и виджеты)", "dub": "дубль 9821:75490"},
+    {"id": "9821:75492", "name": "Таблицы", "sets": 0, "group": "── Product Components ────", "proposed": "Таблицы"},
+    {"id": "9821:75491", "name": "Списки", "sets": 5, "group": "── Product Components ────", "proposed": "Списки"},
+    {"id": "9821:75493", "name": "Окна и уведомления", "sets": 21, "group": "── Product Components ────", "proposed": "Окна и уведомления"},
+    {"id": "118:540", "name": "Изображения", "sets": 1, "group": "── Product Components ────", "proposed": "Изображения"},
+    {"id": "9837:77149", "name": "Чат и голосовой помощник", "sets": 0, "group": "── Product Components ────", "proposed": "Чат и голосовой помощник"},
+    {"id": "9844:77250", "name": "Коэффициенты", "sets": 3, "group": "── Product Components ────", "proposed": "Коэффициенты"},
+    {"id": "9844:77254", "name": "Мультипрофиль", "sets": 10, "group": "── Product Components ────", "proposed": "Мультипрофиль"},
+    {"id": "9846:75832", "name": "Выбор возраста", "sets": 5, "group": "── Product Components ────", "proposed": "Выбор возраста (герои)", "dub": "дубль 22129:332034, контент: Герои"},
+    {"id": "22129:332034", "name": "Выбор возраста", "sets": 3, "group": "── Product Components ────", "proposed": "Выбор возраста (слайдер)", "dub": "дубль 9846:75832, контент: NumSlider/itemSlider"},
+    {"id": "10537:85671", "name": "Экшн блок", "sets": 1, "group": "── Product Components ────", "proposed": "Экшн блок", "pg": "мастер называется Component 1 — stage 2"},
+    {"id": "27553:23263", "name": "Авторизация", "sets": 2, "group": "── Product Components ────", "proposed": "Авторизация"},
+
+    {"id": "43326:72723", "name": "Component Tokens", "top": 1, "group": "── Service ────", "proposed": "Component Tokens", "note": "служебная, без карточки"},
+    {"id": "300:3965", "name": "Миниатюра", "top": 1, "group": "── Service ────", "proposed": "Миниатюра", "note": "служебная, без карточки"},
+
+    {"id": "9821:75495", "name": "Deprecated OSD", "sets": 15, "group": "── Drafts & Trash ────", "proposed": "Deprecated OSD", "move": "из Product-раздела"},
+    {"id": "46852:28544", "name": "Deprecated Components", "top": 397, "sets": 37, "group": "── Drafts & Trash ────", "proposed": "Deprecated Components"},
+
+    {"id": "16627:179095", "name": "------------------------------", "kind": "separator-page", "action": "delete-separator-page"},
+    {"id": "6037:36023", "name": "--------------", "kind": "separator-page", "action": "delete-separator-page"},
+    {"id": "43326:17144", "name": "--", "kind": "separator-page", "action": "delete-separator-page"},
+    {"id": "43326:17145", "name": "↓ ↓ ↓ UI Types ↓ ↓ ↓", "kind": "separator-page", "action": "delete-separator-page"}
+  ],
+  "structure_page": {"proposed": true, "ref_android": "38199:31977", "ref_spec": ".agents/skills/design-figma-library-optimizer/references/structure-page.md"},
+  "lifecycle_findings": [
+    "🟡Link, 🟡 Prices (double space), 🟡  Tumbler Spasibo (double space) — пробелы после маркера",
+    "нет маркера у: Label Rich, Bet Label, Indicator Label, Spasibo Label, Button - Mini, .BetArrow, Menu - Search, Task, Accordion, Accord sets",
+    "«(⚠️Old)» и «Не используем /» префиксы вне принятой системы lifecycle",
+    "WIP-префикс разнобой: «WIP Тултип», «🟡 Widget Spasibo», «ЕЛК-в работе»"
+  ],
+  "helper_naming_findings": [
+    "три системы helper-префиксов: «.» (м_dot), «_», «🛠Parts», «.🛠Parts/Trim/.🛠Parts/Content Placeholder» — двойной префикс",
+    "опечатки: Placehoder (Accordion), Swtich (страница), Рейл Highligts",
+    "полные variant-клонированные имена в Deprecated Components — норм для deprecated, не трогаем"
+  ]
+}

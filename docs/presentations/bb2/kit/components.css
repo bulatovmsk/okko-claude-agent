@@ -226,8 +226,450 @@
   opacity: 0.8;
 }
 
-/* — Буллет-иконка: круг 100 с иконкой 64 внутри — */
+/* — Процесс: цепочка шагов со стрелками (лэйаут `flow`) —
+   Чип шага собран по правилам карточки брендбука: тёмная подложка во всех
+   темах, рамка цветом темы. Направлением и координатами заведует layouts.css. — */
 
+.bb-flow {
+  display: flex;
+}
+
+.bb-flow__step {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  min-width: 0;
+}
+
+.bb-flow__chip {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 72px;
+  padding: 14px 24px;
+  font-family: var(--bb-font-display);
+  font-size: var(--bb-size-caption);
+  font-weight: 600;
+  line-height: var(--bb-lh-head);
+  text-transform: uppercase;
+}
+
+/* Номер шага — акцентом, как номер в углу карточки. */
+.bb-flow__num {
+  color: var(--bb-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.bb-flow__note {
+  font-family: var(--bb-font-text);
+  font-size: var(--bb-size-callout);
+  font-weight: 500;
+  line-height: var(--bb-lh-body);
+  color: var(--ink-muted);
+}
+
+/* Стрелка: линия цветом акцента, шеврон — повёрнутый квадрат с двумя рамками. */
+.bb-flow__arrow {
+  position: relative;
+  flex: none;
+  background: var(--bb-accent);
+}
+
+.bb-flow__arrow::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-top: 3px solid var(--bb-accent);
+  border-right: 3px solid var(--bb-accent);
+}
+
+/* Фундамент цепочки: полоса на всю контентную область (роль планшета). */
+.bb-flow__base-text {
+  font-family: var(--bb-font-text);
+  font-size: var(--bb-size-caption);
+  font-weight: 600;
+  line-height: var(--bb-lh-body);
+  text-align: center;
+  color: var(--ink);
+}
+
+/* — Крупные тезисы: полосы колонок (лэйаут `pillars`) —
+   Номер, кегли и цвета взяты у карточки брендбука; рамки и подложки нет,
+   колонки держит общая сетка. Разбором по строкам заведует layouts.css. — */
+
+.bb-pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Полоса = один ряд сетки: ячейки колонки стоят в одном ряду с соседями,
+   поэтому строки тезисов выравниваются по самой высокой колонке. */
+.bb-pillars__band {
+  display: grid;
+  grid-template-columns: repeat(var(--pillars, 3), 1fr);
+  gap: 0 52px;
+}
+
+.bb-pillars__num {
+  margin: 0;
+  font-family: var(--bb-font-text);
+  font-size: var(--bb-size-card-num);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--bb-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.bb-pillars__title {
+  margin: 0;
+  font-family: var(--bb-font-display);
+  font-size: var(--bb-size-head);
+  font-weight: 600;
+  line-height: var(--bb-lh-head);
+  text-transform: uppercase;
+}
+
+.bb-pillars__body {
+  margin: 0;
+  font-family: var(--bb-font-text);
+  font-size: var(--bb-size-body);
+  font-weight: 500;
+  line-height: var(--bb-lh-body);
+  color: var(--ink-muted);
+}
+
+/* — Расширение кита: metrics, split, showcase, gallery, tree, diagram.
+   Слоя брендбука у них нет, поэтому кегли, поверхности и роли берутся у
+   существующих компонентов: карточки, планшета, чипа `flow`, подписи. — */
+
+/* — Крупные числа (`metrics`) — полосы те же, что у тезисов, но число —
+   главный объект. Кегль и начертание у него «Раздела»: крупные числа в брендбуке
+   набраны чернилом (номер раздела, манифест), а акцентным синим идёт мелкий
+   номер в углу карточки. На тёмном фоне #483AFF даёт ~3:1, и для 86px это
+   предел, поэтому число — белим, а акцент остаётся автору в тексте. — */
+
+.bb-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  text-align: center;
+}
+
+.bb-metrics__band {
+  display: grid;
+  grid-template-columns: repeat(var(--metrics, 1), 1fr);
+  gap: 0 52px;
+}
+
+.bb-metrics__num {
+  margin: 0;
+  font-family: var(--bb-font-text);
+  font-size: var(--bb-size-section);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.bb-metrics__title {
+  margin: 0;
+  font-family: var(--bb-font-display);
+  font-size: var(--bb-size-head);
+  font-weight: 600;
+  line-height: var(--bb-lh-head);
+  text-transform: uppercase;
+}
+
+.bb-metrics__body {
+  margin: 0;
+  font-family: var(--bb-font-text);
+  font-size: var(--bb-size-body);
+  font-weight: 500;
+  line-height: var(--bb-lh-body);
+  color: var(--ink-muted);
+}
+
+/* — Две половины (`split`) — «до/после», «А против Б», «текст и кадр».
+   Между половинами стоит вертикальное правило темы: оно разделяет, но не
+   спорит с содержанием. Правая половина — «после», её метка мятным: на тёмном
+   синеватый акцент теряет контраст, а мятный читается втрое сильнее. — */
+
+.bb-split {
+  display: grid;
+  grid-template-columns: 802px 92px 802px;
+  align-items: stretch;
+}
+
+.bb-split__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0;
+  min-width: 0;
+}
+
+.bb-split__rule {
+  background: var(--rule);
+  width: 2px;
+  margin: 8px 45px;
+}
+
+.bb-split__label {
+  margin: 0;
+  font-family: var(--bb-font-display);
+  font-size: var(--bb-size-card-title);
+  font-weight: 600;
+  line-height: var(--bb-lh-head);
+  text-transform: uppercase;
+}
+
+.bb-split__panel--after .bb-split__label {
+  color: var(--bb-mint);
+}
+
+/* На светлых темах мятный не читается (1.4:1) — там «после» ведёт синий. */
+.slide[data-theme="light"] .bb-split__panel--after .bb-split__label,
+.slide[data-theme="white"] .bb-split__panel--after .bb-split__label {
+  color: var(--bb-accent);
+}
+
+.bb-split__body {
+  margin: 0;
+  font-family: var(--bb-font-text);
+  font-size: var(--bb-size-body);
+  font-weight: 500;
+  line-height: var(--bb-lh-body);
+  color: var(--ink-muted);
+}
+
+/* — Кадры рабочих материалов (split, showcase, gallery).
+   Кадр — не декорация, а доказательство: рамка и скругление карточки брендбука,
+   подложка плейсхолдера, если файла нет (генератор на это укажет). — */
+
+.bb-split__media,
+.showcase__media,
+.bb-gallery__media {
+  background: var(--bb-placeholder) center / cover no-repeat;
+  border: var(--bb-card-border) solid var(--card-border);
+  border-radius: 24px;
+}
+
+.showcase__text {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Пункт рассказа — отделён правилом темы, как выноска на графике. */
+.showcase__point {
+  margin: 0;
+  padding-top: 18px;
+  border-top: 2px solid var(--rule);
+  font-family: var(--bb-font-text);
+  font-size: var(--bb-size-caption);
+  font-weight: 500;
+  line-height: var(--bb-lh-body);
+  color: var(--ink);
+}
+
+.bb-gallery {
+  display: grid;
+  grid-template-columns: repeat(var(--gallery, 2), 1fr);
+  gap: 0 52px;
+}
+
+.bb-gallery__item {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  min-width: 0;
+}
+
+.bb-gallery__media {
+  height: var(--media-h, 464px);
+}
+
+.bb-gallery__caption {
+  margin: 0;
+  font-family: var(--bb-font-text);
+  font-size: var(--bb-size-caption);
+  font-weight: 500;
+  line-height: normal;
+  color: var(--ink-muted);
+}
+
+/* — Иерархия (`tree`) — строка «имя → пояснение», отступ имени = уровень
+   вложения, связи рисуются линиями темы. Колонка пояснений не гуляет:
+   отступ забирает ширина имени, а не вся строка. — */
+
+.bb-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.bb-tree__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 520px 1fr;
+  gap: 0 40px;
+  align-items: baseline;
+}
+
+.bb-tree__row:not(.bb-tree__row--root)::before {
+  content: "";
+  position: absolute;
+  top: -22px;
+  bottom: -22px;
+  left: calc(var(--depth, 0) * 72px - 30px);
+  width: 2px;
+  background: var(--rule);
+}
+
+.bb-tree__row:not(.bb-tree__row--root)::after {
+  content: "";
+  position: absolute;
+  top: 19px;
+  left: calc(var(--depth, 0) * 72px - 30px);
+  width: 26px;
+  height: 2px;
+  background: var(--rule);
+}
+
+.bb-tree__name {
+  margin: 0;
+  padding-left: calc(var(--depth, 0) * 72px);
+  font-family: var(--bb-font-text);
+  font-size: var(--bb-size-body);
+  font-weight: 600;
+  line-height: var(--bb-lh-body);
+  color: var(--ink);
+}
+
+.bb-tree__note {
+  margin: 0;
+  font-family: var(--bb-font-text);
+  font-size: var(--bb-size-caption);
+  font-weight: 500;
+  line-height: var(--bb-lh-body);
+  color: var(--ink-muted);
+}
+
+/* — Схемы (`diagram`) — слои, хаб и цикл на одном узле-чипе.
+   Узел — это чип карточки ББ (та же подложка и рамка цветом темы, что у шага
+   `flow`); пояснение в узле набрано белым с прозрачностью, а не ролью --ink-muted:
+   подложка узла тёмная во всех темах, как у карточки. — */
+
+.bb-flow__chip,
+.bb-diagram__node {
+  background: var(--bb-card-bg);
+  border: var(--bb-card-border) solid var(--card-border);
+  border-radius: 24px;
+  box-shadow: var(--bb-card-shadow);
+  color: var(--bb-white);
+}
+
+.bb-diagram__node {
+  position: absolute;
+  left: var(--x, 0);
+  top: var(--y, 0);
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  width: var(--node-w, 380px);
+  min-height: 96px;
+  padding: 18px 28px;
+  margin: 0;
+  text-align: center;
+}
+
+.bb-diagram__name {
+  font-family: var(--bb-font-display);
+  font-size: var(--bb-size-caption);
+  font-weight: 600;
+  line-height: var(--bb-lh-head);
+  text-transform: uppercase;
+}
+
+.bb-diagram__node--hub .bb-diagram__name {
+  font-size: var(--bb-size-head-chart);
+}
+
+.bb-diagram__note {
+  font-family: var(--bb-font-text);
+  font-size: var(--bb-size-callout);
+  font-weight: 500;
+  line-height: var(--bb-lh-body);
+  color: rgb(255 255 255 / 70%);
+}
+
+/* Связь: линия акцентом, у цикла на конце шеврон — приём стрелки `flow`. */
+.bb-diagram__link {
+  position: absolute;
+  left: var(--x, 0);
+  top: var(--y, 0);
+  width: var(--len, 0);
+  height: 3px;
+  margin-top: -1.5px;
+  background: var(--bb-accent);
+  transform: rotate(var(--angle, 0deg));
+  transform-origin: 0 50%;
+}
+
+.bb-diagram__link--arrow::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  border-top: 3px solid var(--bb-accent);
+  border-right: 3px solid var(--bb-accent);
+  transform: rotate(45deg);
+}
+
+.bb-diagram__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.bb-diagram__layer {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 0 40px;
+  align-items: center;
+  min-height: 92px;
+  padding: 20px 40px;
+  background: var(--surface);
+  border-radius: 24px;
+}
+
+.bb-diagram__layer-name {
+  margin: 0;
+  font-family: var(--bb-font-display);
+  font-size: var(--bb-size-caption);
+  font-weight: 600;
+  line-height: var(--bb-lh-head);
+  text-transform: uppercase;
+}
+
+.bb-diagram__layer-note {
+  margin: 0;
+  font-family: var(--bb-font-text);
+  font-size: var(--bb-size-callout);
+  font-weight: 500;
+  line-height: var(--bb-lh-body);
+  color: var(--ink-muted);
+}
+
+/* — Буллет-иконка: круг 100 с иконкой 64 внутри — */
 .bb-bullet {
   display: grid;
   place-items: center;

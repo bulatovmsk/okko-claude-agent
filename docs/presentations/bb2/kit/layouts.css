@@ -289,6 +289,20 @@
   top: 280px;
 }
 
+/* Меньше трёх колонок — центрируем сетку по области, иначе пустая половина
+   слайда выглядит как незаполненный макет. */
+.cards__grid--center {
+  left: var(--bb-content-left);
+  width: var(--bb-content-width);
+  justify-content: center;
+}
+
+/* Один ряд карточек (две-три) центрируется и по вертикали: слот 280…950
+   рассчитан на два ряда, и при одном нижняя треть слайда пустовала. */
+.cards__grid--rows1 {
+  top: 455px;
+}
+
 /* — Таблица.  Узел 3118:31950: планшет + подпись внизу. — */
 
 .slide[data-layout="table"] .bb-head {
@@ -318,11 +332,14 @@
   overflow: hidden;
 }
 
+/* Подпись под блоком. Слот между 967px и линией колонтитула держит ровно одну
+   строку 24-го кегля, поэтому несколько подписей сборка ставит столбиком ВВЕРХ
+   от штатного места: --caption содержит готовое смещение в px (0px, -40px, …). */
 .table__caption {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  top: 967px;
+  top: calc(967px + var(--caption, 0px));
   width: var(--bb-content-width);
   margin: 0;
   text-align: center;
@@ -481,4 +498,267 @@
   width: 1071px;
   color: var(--bb-white);
   opacity: 0.12;
+}
+
+/* — Процесс (`flow`) — цепочка шагов со стрелками.
+   Своего макета в ББ нет, поэтому каркас собран по общей сетке: заголовок как
+   у таблицы, левый край 111, область 1697, подпись на 967. — */
+
+.flow__head {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: var(--bb-content-top);
+  width: var(--bb-content-width);
+  text-align: center;
+}
+
+.flow__chain {
+  position: absolute;
+  left: var(--bb-content-left);
+  width: var(--bb-content-width);
+}
+
+/* Вниз: чип 520, подпись в остатке строки, стрелка по оси чипа.
+   Шаг 72 + зазор 10 + стрелка 28 + зазор 10 = 120 на строку. Пять шагов
+   заполняют полосу от 240 до полосы фундамента, меньше пяти — встанут по
+   центру той же полосы, иначе между цепочкой и фундаментом растёт пустота. */
+.flow__chain--v {
+  top: 240px;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.flow__chain--v.flow__chain--base {
+  bottom: 248px; /* 1080 − 856 + 24: до полосы фундамента остаётся зазор */
+  justify-content: center;
+}
+
+.flow__chain--v .bb-flow__step {
+  width: 100%;
+}
+
+.flow__chain--v .bb-flow__chip {
+  width: 520px;
+  flex: none;
+}
+
+.flow__chain--v .bb-flow__arrow {
+  width: 3px;
+  height: 28px;
+  margin-left: 259px; /* половина чипа 520 минус половина линии */
+}
+
+.flow__chain--v .bb-flow__arrow::after {
+  left: -5px;
+  bottom: -3px;
+  transform: rotate(135deg);
+}
+
+/* Вправо: колонки делят область поровну, стрелка стоит на оптической оси чипа
+   (минимальная высота чипа 96). Цепочка уравновешена между заголовком на 140
+   и подписью на 967: с шагами и подписями она занимает ~200px по высоте. */
+.flow__chain--h {
+  top: 470px;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 22px;
+}
+
+.flow__chain--h .bb-flow__step {
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+}
+
+/* В горизонтальной цепочке колонка уже, поэтому чип мельче (как заголовок
+   графика относительно обычного) и держит две строки, чтобы колонки не гуляли. */
+.flow__chain--h .bb-flow__chip {
+  width: auto;
+  min-height: 96px;
+  padding: 16px 22px;
+  font-size: 20px;
+}
+
+.flow__chain--h .bb-flow__arrow {
+  width: 44px;
+  height: 3px;
+  margin-top: 46px;
+}
+
+.flow__chain--h .bb-flow__arrow::after {
+  right: -3px;
+  top: -6px;
+  transform: rotate(45deg);
+}
+
+/* Фундамент: полоса на всю область под цепочкой, над подписью на 967. */
+.flow__base {
+  position: absolute;
+  left: var(--bb-content-left);
+  top: 856px;
+  width: var(--bb-content-width);
+  min-height: 92px;
+  padding: 24px 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 24px;
+}
+
+/* — Крупные тезисы (`pillars`) — своего макета в ББ нет, каркас от общей сетки:
+   заголовок как у карточек, колонки на ширине 1697. Блок центрирован в полосе
+   между заголовком (140 + 56) и подписью на 967 и посажен чуть ниже
+   геометрического центра: у заголовка свой визуальный вес, сверху нужен
+   больший отступ, чем снизу.
+   При 2–4 колонках верх, как у карточек, оставлял бы нижнюю половину пустой. — */
+
+.pillars__head {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: var(--bb-content-top);
+  width: var(--bb-content-width);
+  text-align: center;
+}
+
+.pillars__grid {
+  position: absolute;
+  left: var(--bb-content-left);
+  top: 600px;
+  transform: translateY(-50%);
+  width: var(--bb-content-width);
+}
+
+/* — Расширение кита: координаты новых лэйаутов.
+   Своего макета в ББ у них нет, поэтому каркас взят у соседних: заголовок
+   как у карточек и таблицы (по центру на 140), полоса содержимого 240…950,
+   подпись на 967. — */
+
+/* Заголовок по центру — тот же слот, что у карточек, таблицы, тезисов и процесса. */
+.metrics__head,
+.split__head,
+.gallery__head,
+.tree__head,
+.diagram__head {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: var(--bb-content-top);
+  width: var(--bb-content-width);
+  text-align: center;
+}
+
+/* Числа центрированы в полосе, как тезисы: два показателя прижатыми к заголовку
+   выглядели бы брошенными, а нижняя треть слайда осталась бы пустой. */
+.metrics__grid {
+  position: absolute;
+  left: var(--bb-content-left);
+  top: 600px;
+  transform: translateY(-50%);
+  width: var(--bb-content-width);
+}
+
+/* — Две половины: полоса 280…950, как у сетки карточек, только шире ряд. — */
+
+.split__grid {
+  position: absolute;
+  left: var(--bb-content-left);
+  top: 280px;
+  width: var(--bb-content-width);
+}
+
+/* Две половины без кадров — только метка и два-три слова: прижатые к заголовку,
+   они оставляли нижнюю половину слайда пустой, поэтому блок центрируется. */
+.split__grid--center {
+  top: 600px;
+  transform: translateY(-50%);
+}
+
+.bb-split__media {
+  height: 452px; /* 802×452 — 16:9: скриншот встаёт без обрезки */
+}
+
+/* — Демонстрация результата: кадр 1105×622 (16:9) в правой части области,
+   слева — колонка рассказа 520. Кадр начинается на 260, чтобы двухстрочный
+   заголовок (140 + 112) его не задевал. — */
+
+.showcase__head {
+  position: absolute;
+  left: var(--bb-content-left);
+  top: var(--bb-content-top);
+  width: var(--bb-content-width);
+}
+
+.showcase__text {
+  position: absolute;
+  left: var(--bb-content-left);
+  top: 260px;
+  width: 520px;
+}
+
+.showcase__media {
+  position: absolute;
+  left: 703px;
+  top: 260px;
+  width: 1105px;
+  height: 622px;
+}
+
+/* Экспликация под кадром — штатная подпись 24-го кегля, но привязана к кадру. */
+.showcase__note {
+  position: absolute;
+  left: 703px;
+  top: 902px;
+  width: 1105px;
+  margin: 0;
+}
+
+/* — Галерея: два-три кадра, блок центрирован в полосе, как тезисы. — */
+
+.gallery__grid {
+  position: absolute;
+  left: var(--bb-content-left);
+  top: 600px;
+  transform: translateY(-50%);
+  width: var(--bb-content-width);
+}
+
+/* — Иерархия: семь строк по 84 + лид над списком. — */
+
+.tree__lead {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 240px;
+  width: var(--bb-content-width);
+  margin: 0;
+  text-align: center;
+}
+
+.tree__list {
+  position: absolute;
+  left: var(--bb-content-left);
+  top: 320px;
+  width: var(--bb-content-width);
+}
+
+/* — Слои: стопка центрирована в полосе. — */
+
+.diagram__stack {
+  position: absolute;
+  left: var(--bb-content-left);
+  top: 600px;
+  transform: translateY(-50%);
+  width: var(--bb-content-width);
+}
+
+/* Хаб и цикл: начало координат — центр полосы, узлы и связи приходят из
+   генератора уже смещёнными от него (--x, --y). */
+.diagram__orbit {
+  position: absolute;
+  left: calc(var(--bb-content-left) + var(--bb-content-width) / 2);
+  top: 600px;
+  width: 0;
+  height: 0;
 }
