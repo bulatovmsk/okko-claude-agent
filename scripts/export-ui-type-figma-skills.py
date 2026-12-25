@@ -31,7 +31,7 @@ def export():
     ]
     core = """# Skill: сборка UI Type Rail Okko
 
-Создай Rail по концепту дизайнера любой детализации: вайрфрейм, текст, изображение или подробный макет. Общий запрос охватывает все 14 размеров iOS/Android/Web, включая Desktop. Явное ограничение пользователя имеет приоритет.
+Создай Rail по концепту дизайнера любой детализации: вайрфрейм, текст, изображение или подробный макет. Общий запрос без TV-контекста охватывает все 14 размеров iOS/Android/Web, включая Desktop. Явное ограничение пользователя имеет приоритет. TV (Smart TV/Android TV/Apple TV) или контекст TV каталога без иного указания — только раздел TV в конце, не правила W&M ниже. Явно все четыре платформы — обе ветки раздельно. TV имеет один экран 1920×1080 и собственные зависимости. Не смешивать платформенные правила.
 
 Эта инструкция самостоятельна для Figma Agent. Используй доступные ему средства чтения, импорта связанных компонентов и редактирования Figma. Имена инструментов Codex и локальные пути не требуются. При отсутствии нужной возможности сообщи точное ограничение, сохранив уже сделанную независимую работу.
 
@@ -39,6 +39,20 @@ def export():
 
 """
     core += "\n\n".join("## " + title + "\n\n" + read("build-ui-type/references/" + path) for title, path in sections)
+    # The existing standalone includes later W&M-specific fixes not yet in
+    # the canonical references. Preserve that known-good W&M body on TV export.
+    existing = OUTPUT / "ui-type-builder.md"
+    if existing.exists():
+        prior = existing.read_text(encoding="utf-8").split("# TV — отдельный процесс и справочник", 1)[0].rstrip()
+        original_intro = next((line for line in prior.splitlines() if line.startswith("Создай Rail по концепту")), None)
+        new_intro = next(line for line in core.splitlines() if line.startswith("Создай Rail по концепту"))
+        if original_intro:
+            core = prior.replace(original_intro, new_intro, 1)
+    tv_base = ROOT / "figma-guidelines/ui-type-tv"
+    core += "\n\n# TV — отдельный процесс и справочник (только для TV)\n\n" + "\n\n".join(
+        (tv_base / filename).read_text(encoding="utf-8").rstrip()
+        for filename in ("overview.md", "tokens.md", "components.md", "layouts.md", "platforms.md", "anti-patterns.md")
+    )
     guide = """# Skill: сетки Rail Okko
 
 Создавай и обновляй нативные Layout Guide styles в рабочей библиотеке UI Type. Используй возможности Figma Agent; новые компоненты, коллекции переменных и токены для сеток не создавай. Проверяй существующие стили перед созданием дублей.
